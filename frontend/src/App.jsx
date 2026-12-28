@@ -16,11 +16,7 @@ export default function App() {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch("/api/plan/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
+      const response = await fetch(`/api/plan/?${new URLSearchParams(values)}`);
       const data = await response.json();
       if (!response.ok) throw new Error(Object.values(data).flat().join(" "));
       setTrip(data);

@@ -1,30 +1,18 @@
 import os
-from pathlib import Path
 
 from django.core.management.utils import get_random_secret_key
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-
 SECRET_KEY = os.getenv("SECRET_KEY") or get_random_secret_key()
 DEBUG = os.getenv("DEBUG") == "1"
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".vercel.app"]
 
 INSTALLED_APPS = ["rest_framework", "planner"]
-MIDDLEWARE = [
-    "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",
-    "django.middleware.gzip.GZipMiddleware",
-]
+MIDDLEWARE = ["django.middleware.security.SecurityMiddleware"]
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 DATABASES = {}
 USE_TZ = True
 TIME_ZONE = "UTC"
-
-# Serve the built React app from the same origin as the API
-STATIC_URL = "static/"
-WHITENOISE_ROOT = BASE_DIR.parent / "frontend" / "dist"
-WHITENOISE_INDEX_FILE = True
 
 CACHES = {
     "default": {

@@ -18,7 +18,7 @@ ROUTE_COUNT = 3
 MAX_OVERLAP = 0.85
 VIA_OFFSETS = (0.1, -0.1, 0.2, -0.2)
 WEATHER_BATCH = 100
-WEATHER_TTL = 60 * 60
+WEATHER_TTL = 30 * 60
 
 
 class ProviderError(APIException):

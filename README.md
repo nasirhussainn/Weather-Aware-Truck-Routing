@@ -24,7 +24,9 @@ Tests: `python manage.py test` in `backend`.
 
 ## Deploy
 
-The `Dockerfile` builds the frontend and serves it with the API from one container (Render, Railway, Fly.io). Set `ALLOWED_HOSTS` to the app's hostname; `PORT` is respected. Nominatim asks each app to identify itself, so set `USER_AGENT` in `backend/planner/providers.py` to your app's name.
+Import the repository in [Vercel](https://vercel.com/new). `vercel.json` deploys `frontend` and `backend` as two services on one domain and sends `/api` to Django. No environment variables are needed.
+
+Nominatim asks each app to identify itself, so set `USER_AGENT` in `backend/planner/providers.py` to your app's name.
 
 ## How it works
 
@@ -48,4 +50,4 @@ The heatmap loads all 49 hours at once, so moving the slider only repaints the m
 
 - OSRM's public server uses a car profile: it ignores truck height and weight limits, and ETAs exclude rest breaks.
 - Forecasts cover about 15 days ahead.
-- Open-Meteo's free tier allows 600 locations a minute, 5,000 an hour and 10,000 a day. A new trip uses 150 to 600, so forecasts are cached for an hour. Trips with over 440 checkpoints, such as coast to coast every 10 miles, reuse the forecast of a checkpoint up to 10 miles away, still read at each checkpoint's own ETA.
+- Open-Meteo's free tier allows 600 locations a minute, 5,000 an hour and 10,000 a day. A new trip uses 150 to 600, so forecasts and finished trips are each cached for 30 minutes. Trips with over 440 checkpoints, such as coast to coast every 10 miles, reuse the forecast of a checkpoint up to 10 miles away, still read at each checkpoint's own ETA.

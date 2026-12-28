@@ -126,7 +126,7 @@ export default function RouteMap({ trip, selectedId, onSelect, hour }) {
       dragRotate: false,
     });
     instance.addControl(new NavigationControl({ showCompass: false }));
-    instance.on("load", () => {
+    instance.on("style.load", () => {
       addLayers(instance);
       addInteractions(instance, onSelect);
       setMap(instance);
