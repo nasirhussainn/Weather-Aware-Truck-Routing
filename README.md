@@ -1,6 +1,10 @@
-# Weather-Aware Truck Routing
+<img src="frontend/public/logo.svg" alt="" width="72">
 
-React + Django app that compares three truck routes by forecast weather, load weight and travel time, and recommends the safest.
+# Lanecast
+
+Weather-aware truck routing with React and Django. Lanecast compares three truck routes by forecast weather, load weight and travel time, and recommends the safest.
+
+Each route is a lane. Its dashes are the checkpoints, painted with the weather risk at the truck's ETA. The slider moves the trucks and the heatmap through the 48-hour forecast.
 
 ## Run locally
 

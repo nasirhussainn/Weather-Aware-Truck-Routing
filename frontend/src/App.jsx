@@ -1,13 +1,16 @@
 import { useState } from "react";
-import ForecastSlider from "./ForecastSlider";
-import { LEVELS } from "./format";
-import RouteDetails from "./RouteDetails";
+import CheckpointList from "./CheckpointList";
+import { LEVELS } from "./helpers";
+import Road from "./Road";
 import RouteMap from "./RouteMap";
 import TripForm from "./TripForm";
+
+const NO_TRAVEL = 4;
 
 export default function App() {
   const [trip, setTrip] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
+  const [hovered, setHovered] = useState(null);
   const [hour, setHour] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -29,23 +32,42 @@ export default function App() {
     }
   }
 
+  const blocked = trip?.routes.every((route) => route.max_level === NO_TRAVEL);
+  const message = error || (blocked && "Every route crosses No Travel conditions. Choose another departure time.");
+
   return (
-    <div className="app">
-      <aside className="sidebar">
-        <h1>Weather-Aware Truck Routing</h1>
-        <TripForm onSubmit={planTrip} loading={loading} />
-        {error && <p className="error" role="alert">{error}</p>}
-        {trip && <RouteDetails trip={trip} selectedId={selectedId} onSelect={setSelectedId} />}
-      </aside>
-      <main className="map-area">
-        <RouteMap trip={trip} selectedId={selectedId} onSelect={setSelectedId} hour={hour} />
-        <ul className="legend">
-          {LEVELS.map(({ name, color }) => (
-            <li key={name}><i style={{ background: color }} />{name}</li>
-          ))}
-        </ul>
-        {trip && <ForecastSlider departure={trip.departure} hour={hour} onChange={setHour} />}
-      </main>
-    </div>
+    <>
+      <div className="app">
+        <header className="sign">
+          <h1><img src="/logo.svg" alt="" />Lanecast</h1>
+          <TripForm onSubmit={planTrip} loading={loading} />
+          {message && <p className="error" role="alert">{message}</p>}
+        </header>
+        <main className="map-area">
+          <RouteMap
+            trip={trip}
+            selectedId={selectedId}
+            onSelect={setSelectedId}
+            hovered={hovered}
+            onHover={setHovered}
+            hour={hour}
+          />
+          <ul className="legend" aria-label="Weather risk">
+            {LEVELS.map(({ name, color }) => <li key={name} style={{ borderColor: color }}>{name}</li>)}
+          </ul>
+        </main>
+        <Road
+          trip={trip}
+          loading={loading}
+          blocked={blocked}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+          onHover={setHovered}
+          hour={hour}
+          onHourChange={setHour}
+        />
+      </div>
+      {trip && <CheckpointList route={trip.routes.find((route) => route.id === selectedId)} />}
+    </>
   );
 }
